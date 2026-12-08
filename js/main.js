@@ -10,6 +10,22 @@
   /* ── 揭幕 ── */
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 
+  /* ── 入场序列：行李箱 → 飞机座椅屏幕 → 进入 ── */
+  const intro = $("#intro");
+  if (intro) {
+    document.body.classList.add("intro-open");
+    const sc = $("#suitcase"), suit = $("#introSuitcase"), plane = $("#introPlane");
+    const enter = () => {
+      intro.classList.add("gone");
+      document.body.classList.remove("intro-open");
+      setTimeout(() => intro.remove(), 900);
+    };
+    const goPlane = () => { suit.hidden = true; plane.hidden = false; };
+    sc.addEventListener("click", goPlane);
+    sc.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goPlane(); } });
+    $("#ioEnter")?.addEventListener("click", enter);
+  }
+
   /* ── 文案注入 ── */
   $("#heroName").textContent = P.meta.name;
   $("#heroRole").textContent = P.meta.role;
@@ -89,13 +105,32 @@
     b.addEventListener("click", () => {
       $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
       $$(".work", grid).forEach(w => w.classList.toggle("hide", c !== "全部" && w.dataset.cat !== c));
-      closeWork();
+      closeWorkModal();
     });
     filters.appendChild(b);
   });
 
-  let openCard = null;
-  function closeWork() { if (openCard) { openCard.classList.remove("open"); const i = $(".w-more i", openCard); if (i) i.textContent = "展开 +"; openCard = null; } }
+  /* 作品全屏浮层：竖排·宽对齐全屏·页面不跳 */
+  const workModal = $("#workModal"), wmScroll = $("#wmScroll"), wmTitle = $("#wmTitle"), wmSub = $("#wmSub");
+  function openWorkModal(w) {
+    if (!workModal) return;
+    wmTitle.textContent = w.title;
+    wmSub.textContent = `${w.cat} · ${w.year} · ${w.images.length} 张`;
+    wmScroll.innerHTML = `
+      <div class="wm-imgs">${w.images.map((src, i) => `<img src="${src}" alt="${w.title} ${i + 1}" loading="lazy" data-i="${i}" onerror="this.remove()">`).join("")}</div>
+      <div class="wm-info"><p>${w.desc}</p>
+        <div class="tags">${w.tags.map(t => `<span>${t}</span>`).join("")}</div>
+        ${w.link ? `<a class="wm-link" href="${w.link.url}" target="_blank" rel="noopener">${w.link.label}</a>` : ""}
+      </div>`;
+    $$(".wm-imgs img", wmScroll).forEach(img => img.addEventListener("click", () => lbOpen(w.images, +img.dataset.i)));
+    workModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    wmScroll.scrollTop = 0;
+  }
+  function closeWorkModal() { if (workModal) { workModal.hidden = true; document.body.style.overflow = ""; } }
+  $("#wmClose")?.addEventListener("click", closeWorkModal);
+  addEventListener("keydown", e => { if (e.key === "Escape" && workModal && !workModal.hidden && lb.hidden) closeWorkModal(); });
+
   P.works.forEach(w => {
     const card = el("article", "work");
     card.dataset.cat = w.cat;
@@ -103,24 +138,8 @@
       <div class="w-thumb"><span class="w-cat">${w.cat}</span><span class="w-year">${w.year}</span>
         <img src="${w.images[0]}" alt="${w.title}" loading="lazy" onerror="this.remove()"></div>
       <div class="w-body"><h3>${w.title}</h3><p>${w.sub}</p>
-        <div class="w-more"><span>${w.images.length} 张内容</span><i>展开 +</i></div></div>
-      <div class="w-detail"><div class="w-detail-in"><div class="wd-grid">
-        <div class="wd-imgs">${w.images.map(src => `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`).join("")}</div>
-        <div class="wd-info"><p>${w.desc}</p>
-          <div class="tags">${w.tags.map(t => `<span>${t}</span>`).join("")}</div>
-          ${w.link ? `<a class="wd-link" href="${w.link.url}" target="_blank" rel="noopener">${w.link.label}</a>` : ""}
-        </div></div>
-        <button class="wd-close" type="button">收起 −</button></div></div>`;
-    card.addEventListener("click", e => {
-      const im = e.target.closest(".wd-imgs img");
-      if (im && card.classList.contains("open")) { lbOpen(w.images, $$(".wd-imgs img", card).indexOf(im)); return; }
-      if (e.target.closest(".wd-link") || e.target.closest(".wd-close")) { closeWork(); return; }
-      if (card === openCard) return;
-      closeWork();
-      openCard = card; card.classList.add("open");
-      const ic = $(".w-more i", card); if (ic) ic.textContent = "收起 −";
-      setTimeout(() => card.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }), 80);
-    });
+        <div class="w-more"><span>${w.images.length} 张内容</span><i>查看 ↗</i></div></div>`;
+    card.addEventListener("click", () => openWorkModal(w));
     grid.appendChild(card);
   });
 
@@ -133,7 +152,13 @@
   const mail = $("#mailLink");
   mail.textContent = P.contact.email;
   mail.href = "mailto:" + P.contact.email;
-  $("#contactRow").innerHTML = `<span><b>微信</b> ${P.contact.wechat}</span><span><b>坐标</b> ${P.contact.location}</span><span>${P.contact.note}</span>`;
+  $("#contactRow").innerHTML = `<span><b>电话</b> <a href="tel:${P.contact.phone}" style="color:var(--accent)">${P.contact.phone}</a></span><span><b>微信</b> ${P.contact.wechat}</span><span><b>坐标</b> ${P.contact.location}</span><span>${P.contact.note}</span>`;
+
+  /* ── 页脚字段 ── */
+  const fMail = $("#footMail");
+  if (fMail) { fMail.textContent = P.contact.email + " ↗"; fMail.href = "mailto:" + P.contact.email; }
+  const fWx = $("#footWechat"); if (fWx) fWx.textContent = "电话 · " + P.contact.phone + " · 微信 " + P.contact.wechat;
+  const fLoc = $("#footLoc"); if (fLoc) fLoc.textContent = P.contact.location;
 
   /* ── 滚动入场 ── */
   const revObs = new IntersectionObserver(es => es.forEach(e => {

@@ -1,4 +1,6 @@
 ﻿_work/
 _frames/
+*.mp4
 *.ps1
 *.py
+.DS_Store

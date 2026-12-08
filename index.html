@@ -7,10 +7,53 @@
 <meta name="description" content="韩佳韵 HAN JIAYUN · 视觉设计 / 数字媒体艺术 · 中南财经政法大学 → 东华大学 · 求职作品集">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23171512'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='%23E8722C' font-family='serif'%3E韩%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=72">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=87">
 </head>
 <body>
+
+<!-- ══════ 入场序列：大行李箱 → 打开(镜头拉远+旅行用具) → 自动进入 ══════ -->
+<div id="intro" class="intro">
+  <div class="intro-stage intro-suitcase" id="introSuitcase">
+    <h1 class="intro-title">作品集</h1>
+    <button class="suitcase" id="suitcase" type="button" aria-label="点击打开行李箱">
+      <svg viewBox="0 0 320 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#EFEEE9"/><stop offset=".45" stop-color="#C7C4BD"/>
+            <stop offset=".55" stop-color="#E8E5DE"/><stop offset="1" stop-color="#B4B1A9"/>
+          </linearGradient>
+          <linearGradient id="pinkg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F4BCC9"/><stop offset="1" stop-color="#E29AAC"/>
+          </linearGradient>
+        </defs>
+        <rect x="126" y="14" width="68" height="44" rx="14" fill="none" stroke="#2A241C" stroke-width="14"/>
+        <rect x="30" y="60" width="260" height="276" rx="30" fill="url(#metal)"/>
+        <g stroke="#A9A69E" stroke-width="7" stroke-linecap="round" opacity=".65">
+          <line x1="70" y1="80" x2="70" y2="316"/><line x1="110" y1="80" x2="110" y2="316"/>
+          <line x1="210" y1="80" x2="210" y2="316"/><line x1="250" y1="80" x2="250" y2="316"/>
+        </g>
+        <rect x="30" y="190" width="260" height="12" fill="url(#pinkg)"/>
+        <rect x="158" y="128" width="86" height="138" rx="14" fill="url(#pinkg)" stroke="#D98A9C" stroke-width="3"/>
+        <circle cx="74" cy="116" r="22" fill="#C0503A"/>
+        <path d="M74 103 l5 10 11 1.6 -8 7.6 2 11 -10 -5.4 -10 5.4 2 -11 -8 -7.6 11 -1.6z" fill="#F0E9DC"/>
+        <rect x="216" y="262" width="56" height="24" rx="6" fill="#3A5A8C" transform="rotate(-8 244 274)"/>
+      </svg>
+    </button>
+    <p class="intro-cta">点击打开行李箱 →</p>
+  </div>
+
+  <div class="intro-stage intro-open" id="introPlane" hidden>
+    <div class="io-items">
+      <div class="io-card io-pass"><span>BOARDING PASS</span><b>韩佳韵</b><em>HJY·2026 → 你的团队</em></div>
+      <div class="io-card io-passport"><span>PASSPORT · 技能</span><div class="stamps"><i>PS</i><i>Ai</i><i>Figma</i><i>C4D</i><i>AE</i></div></div>
+      <div class="io-card io-tag"><span>LUGGAGE TAG</span><b>作品集</b><em>33 pieces</em></div>
+    </div>
+    <p class="io-hint">行李箱已打开</p>
+    <button class="io-enter" id="ioEnter" type="button">进入作品集 →</button>
+  </div>
+</div>
 
 <div id="grain" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"><i></i></div>
@@ -104,17 +147,52 @@
 <section id="contact">
   <div class="wrap narrow">
     <p class="sec-num reveal">04 / CONTACT</p>
-    <h2 class="sec-title reveal">一起做点好东西</h2>
-    <a class="mail-link reveal" id="mailLink" href="#"></a>
-    <div class="contact-row reveal" id="contactRow"></div>
+    <h2 class="sec-title reveal">让我的设计<br>为你创造商业价值</h2>
+    <div class="boarding-pass reveal">
+      <div class="bp-main">
+        <div class="bp-head"><span>BOARDING PASS · 登机牌</span><span>韩佳韵 HAN JIAYUN</span></div>
+        <a class="mail-link" id="mailLink" href="#"></a>
+        <div class="bp-grid" id="contactRow"></div>
+      </div>
+      <div class="bp-stub">
+        <span class="bp-seat">SEAT</span><b>1A</b>
+        <span class="bp-flight">HJY·2026</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer id="footer">
-  <p id="footLine"></p>
-  <p class="foot-copy">© 2026 韩佳韵 HAN JIAYUN · 本页面由本人（几乎）亲手搭建</p>
-  <p class="foot-admin"><a href="index.html?admin">⚙ 内容管理入口（上传作品 / 改文案）</a></p>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-name">韩佳韵<span>HAN JIAYUN · PORTFOLIO</span></p>
+        <p class="foot-tag" id="footLine"></p>
+      </div>
+      <nav class="foot-nav" aria-label="页脚导航">
+        <a href="#about">关于</a><a href="#works">作品</a><a href="#experience">经历</a><a href="#contact">联系</a>
+      </nav>
+      <div class="foot-contact">
+        <a id="footMail" href="#">邮箱 ↗</a>
+        <span id="footWechat">微信</span>
+        <span id="footLoc">坐标</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© 2026 韩佳韵 · 本页面由本人（几乎）亲手搭建</p>
+      <a class="foot-admin" href="index.html?admin">⚙ 内容管理</a>
+    </div>
+  </div>
 </footer>
+
+<!-- ══════ 作品全屏浮层（竖排·宽对齐全屏） ══════ -->
+<div id="workModal" hidden>
+  <div class="wm-bar">
+    <div class="wm-meta"><b id="wmTitle"></b><span id="wmSub"></span></div>
+    <button class="wm-x" id="wmClose" type="button">关闭 ×</button>
+  </div>
+  <div class="wm-scroll" id="wmScroll"></div>
+</div>
 
 <!-- ══════ 全屏查看器 ══════ -->
 <div id="lb" hidden>
@@ -125,8 +203,8 @@
   <div class="lb-bar"><span id="lbCount"></span><div class="lb-thumbs" id="lbThumbs"></div></div>
 </div>
 
-<script src="js/data.js?v=72"></script>
-<script src="js/main.js?v=72"></script>
-<script src="js/admin.js?v=72"></script>
+<script src="js/data.js?v=87"></script>
+<script src="js/main.js?v=87"></script>
+<script src="js/admin.js?v=87"></script>
 </body>
 </html>
